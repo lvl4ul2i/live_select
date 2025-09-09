@@ -528,7 +528,10 @@ defmodule LiveSelect.Component do
         update(socket, :selection, &List.delete_at(&1, pos))
       end
 
-    client_select(socket, %{input_event: true})
+    client_select(socket, %{
+      input_event: true,
+      current_text: socket.assigns[:current_text] || ""
+    })
   end
 
   defp clear(socket, params) do
